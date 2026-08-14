@@ -1,0 +1,7 @@
+# The agent itself is a thin FastAPI service; it also BOOTS the built app to verify /health, so it
+# carries the sanctioned FACTORY app-runtime stack (same as the tester) to run any built app.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.0
+python-multipart>=0.0.9

@@ -1,0 +1,18 @@
+services:
+  operation-agent:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: operation-agent:0.1.0
+    container_name: operation-agent
+    restart: unless-stopped
+    # host networking like the other agents: the service listens on :7808, reaches reqoach (:7802) and
+    # the Analyst relay (:7803) on localhost, and probes the live deployed app on localhost:<port>.
+    network_mode: host
+    environment:
+      PROJECT_REPOS_ROOT: "/app/project-repos"       # the shared repo tree (code/ is written here)
+      REQOACH_URL: "http://localhost:7802"           # commit the injected code (BFF owns git)
+      FACTORY_RELAY_URL: "http://localhost:7803"      # Analyst socket.io hub (live Operation lane)
+    volumes:
+      - ../data:/app/data
+      - /home/logus/env/project-repos:/app/project-repos
